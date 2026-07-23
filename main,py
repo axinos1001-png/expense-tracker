@@ -109,9 +109,7 @@ while True:
     print("3. Delete Expense")
     print("4. Total Spending")
     print("5. Filter Category")
-    print("6. Save Data")
-    print("7. Load Data")
-    print("8. Exit")
+    print("6. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -131,12 +129,6 @@ while True:
             filter_category()
 
     elif choice == "6":
-                save_data()
-
-    elif choice == "7":
-                load_data()                 
-            
-    elif choice == "8":
         print("Goodbye!")
         break
 
