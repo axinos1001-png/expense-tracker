@@ -1,0 +1,145 @@
+import json
+expenses = []
+
+def add_expense():
+    try:
+        title = input("Enter the title: ")
+        amount = int(input("Enter the amount: "))
+        category = input("Enter the category: ")
+
+        expense = {
+            "title": title,
+            "amount": amount,
+            "category": category
+        }
+        expenses.append(expense)
+        save_data()
+        print("Expense Added Successfully")
+        print()
+
+    except ValueError:
+        print("Amount must be a number")    
+
+def view_expense():
+    if not expenses:
+        print("No expenses found")
+
+    else:
+        for index, expense in enumerate(expenses, start=1):
+            print(f"Expense #{index}")
+            print(f"Title : {expense['title']}")
+            print(f"Amount : ₹{expense['amount']}")
+            print(f"Category : {expense['category']}")
+            print("-------------------\n")    
+
+def delete_expense():
+    if not expenses:
+        print("No expenses found")
+        return
+
+    else:
+        view_expense()
+        try:
+            ask = int(input("Enter the expense number you want to delete: "))
+            index = ask - 1
+            if 0 <= index < len(expenses):
+                deleted = expenses.pop(index)
+                save_data()
+                print(f"{deleted['title']} deleted successfully")
+
+            else:
+                print("Invalid Expense Number")    
+
+            
+
+
+        except ValueError:
+            print("Please enter a valid expense number.")
+
+def total_spending():
+    if not expenses:
+        print("No expenses found")
+        return
+
+    total = sum(expense["amount"] for expense in expenses)
+    print(f"Total Spending: ₹{total}")
+
+def filter_category():
+    if not expenses:
+            print("No expenses found")
+            return
+
+    category = input("enter category: ")
+    found = False
+    total = 0
+
+    for expense in expenses:
+        if category.lower() == expense["category"].lower():
+            found = True
+            print("-------------------")
+            print(f"Category: {expense['category']}")
+            print(f"Title : {expense['title']}")
+            print(f"Amount : ₹{expense['amount']}")
+            print("-------------------")
+
+            total += expense['amount']
+
+    if not found:
+        print("No expense in the category") 
+
+    else:
+        print(f"Total {category} Expense: ₹{total}")         
+
+def save_data():
+    with open("expenses.json", "w") as file:
+        json.dump(expenses, file, indent=4) 
+
+def load_data():
+     with open("expenses.json", "r") as file:
+            global expenses
+            expenses = json.load(file)
+
+
+
+
+while True:
+    print("\n===== Expense Tracker =====")
+    print("1. Add Expense")
+    print("2. View Expense")
+    print("3. Delete Expense")
+    print("4. Total Spending")
+    print("5. Filter Category")
+    print("6. Save Data")
+    print("7. Load Data")
+    print("8. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_expense()
+
+    elif choice == "2":
+        view_expense()
+
+    elif choice == "3":
+            delete_expense()
+
+    elif choice == "4":
+            total_spending()
+
+    elif choice == "5":
+            filter_category()
+
+    elif choice == "6":
+                save_data()
+
+    elif choice == "7":
+                load_data()                 
+            
+    elif choice == "8":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid Choice")
+               
